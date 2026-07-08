@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAREN — Considered Clothing</title>
+<meta name="description" content="MAREN — small-batch apparel, made to last a decade of wear. Shop the current collection." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#127785;</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="announce">FREE SHIPPING ON ORDERS OVER $150 &middot; PAYPAL CHECKOUT AVAILABLE</div>
+
+<div class="wrap">
+  <header aria-label="Site header">
+    <a class="brand" href="index.html">Maren</a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-btn" id="bagToggle" aria-label="Open bag">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+</div>
+
+<div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+<aside class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile menu">
+  <div class="mobile-nav-head">
+    <span class="brand">Maren</span>
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Primary mobile">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-visual">
+        <div class="swatch-tag">
+          <span class="label">Fall Collection</span>
+          <span class="name">Raw Selvedge</span>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="label">New Arrivals — FW26</p>
+        <h1>Built for the decade,<br>not the season.</h1>
+        <p class="hero-lede">
+          Small-batch outerwear and denim, cut from fabric that's meant
+          to wear in, not wear out. No drops, no hype — just the pieces
+          you'll reach for every week.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="shop.html">Shop the collection</a>
+          <a class="btn-line" href="about.html">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="info-strip">
+      <div class="info-cell"><strong>Free returns</strong>60-day window, no questions</div>
+      <div class="info-cell"><strong>Small batch</strong>Limited runs, restocked rarely</div>
+      <div class="info-cell"><strong>PayPal &amp; card</strong>Checkout your way</div>
+      <div class="info-cell"><strong>Ships worldwide</strong>Tracked, insured delivery</div>
+    </div>
+
+    <section id="shop">
+      <div class="shop-head">
+        <h2>Shop the collection</h2>
+        <a class="btn-line" href="shop.html">View all &rarr;</a>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products injected by JS from PRODUCTS array -->
+      </div>
+    </section>
+  </div>
+
+  <section id="editorial" class="editorial">
+    <div class="editorial-visual"></div>
+    <div class="editorial-copy">
+      <p class="label">The Fabric</p>
+      <h2>Why we still use raw selvedge.</h2>
+      <p>
+        Every yard is woven on the same shuttle looms we started with —
+        slower, narrower, and far less forgiving than modern mills. The
+        payoff shows up two years in, when the fade is yours and the
+        seams still hold.
+      </p>
+      <a class="btn-line" href="about.html">Read the full story</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="social" class="social-section">
+      <div class="social-head">
+        <div>
+          <h2>Worn by you</h2>
+          <p>Tag us and we'll feature you here.</p>
+        </div>
+        <a class="social-handle" href="https://www.instagram.com/" target="_blank" rel="noopener">#WornByMaren &rarr;</a>
+      </div>
+      <div class="social-grid" id="socialGrid">
+        <!-- Tiles injected by JS -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">Maren</span>
+        <p>Small-batch clothing, made to outlast the trend cycle. Based in Lahore, shipped worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Shop</span>
+        <a href="shop.html">New arrivals</a>
+        <a href="shop.html?category=Outerwear">Outerwear</a>
+        <a href="shop.html?category=Denim">Denim</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Support</span>
+        <a href="contact.html">Size guide</a>
+        <a href="contact.html">Shipping &amp; returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Follow</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Maren Clothing Co.</span>
+      <span>Payments secured via PayPal</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ Cart drawer (shared across pages) ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <p class="drawer-empty">Your bag is empty.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="summary-row"><span>Subtotal</span><span class="num" id="cartSubtotal">$0.00</span></div>
+    <div class="summary-row"><span>Shipping</span><span class="num" id="cartShipping">$0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span class="num" id="cartTotal">$0.00</span></div>
+    <div class="pay-options">
+      <button class="paypal-btn" id="paypalBtn" type="button">
+        <i class="pp-mark">Pay<b>Pal</b></i> Checkout
+      </button>
+      <button class="card-btn" id="cardBtn" type="button">Pay with Card</button>
+    </div>
+    <p class="drawer-secure">&#128274; Secure demo checkout — no charge is made</p>
+    <p class="drawer-secure"><a class="btn-line" href="cart.html">View full bag &amp; promo codes &rarr;</a></p>
+    <div class="drawer-receipt" id="drawerReceipt"></div>
+  </div>
+</aside>
+
+<script src="assets/store.js"></script>
+<script>
+  var grid = document.getElementById('productGrid');
+  grid.innerHTML = PRODUCTS.slice(0, 4).map(function (p) {
+    var soldOut = isFullySoldOut(p);
+    var tagHtml = '';
+    if (soldOut) {
+      tagHtml = '<span class="tag sold">Sold out</span>';
+    } else if (p.tag) {
+      tagHtml = '<span class="tag">' + p.tag + '</span>';
+    }
+    var priceHtml = p.was
+      ? '<span class="was">' + money(p.was) + '</span>' + money(p.price)
+      : money(p.price);
+    var addBtn = soldOut
+      ? ''
+      : '<button type="button" class="quick-add" data-id="' + p.id + '">Add to bag</button>';
+
+    return (
+      '<div class="product-card">' +
+        '<a class="product-card-link" href="product.html?id=' + p.id + '">' +
+          '<div class="product-image' + (soldOut ? ' sold-out' : '') + '">' +
+            tagHtml +
+            '<img class="swatch" src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy" />' +
+          '</div>' +
+        '</a>' +
+        addBtn +
+        '<a class="product-card-link" href="product.html?id=' + p.id + '">' +
+          '<p class="product-name">' + p.name + '</p>' +
+          '<p class="product-meta">' + p.meta + '</p>' +
+        '</a>' +
+        '<p class="product-price">' + priceHtml + '</p>' +
+      '</div>'
+    );
+  }).join('');
+
+  document.querySelectorAll('.quick-add').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var product = findProduct(btn.dataset.id);
+      var firstAvailable = product.sizes.find(function (s) { return !isSizeOutOfStock(product, s); });
+      addToCart(product.id, firstAvailable, 1);
+      window.dispatchEvent(new Event('cart:changed'));
+      btn.textContent = 'Added';
+      btn.classList.add('added');
+      openDrawer();
+      setTimeout(function () {
+        btn.textContent = 'Add to bag';
+        btn.classList.remove('added');
+      }, 1400);
+    });
+  });
+
+  var socialGrid = document.getElementById('socialGrid');
+  socialGrid.innerHTML = SOCIAL_POSTS.map(function (post) {
+    return (
+      '<div class="social-tile" data-likes="' + post.likes + ' ' + post.handle + '" tabindex="0">' +
+        '<img src="' + post.img + '" alt="Customer wearing Maren, ' + post.handle + '" loading="lazy" />' +
+      '</div>'
+    );
+  }).join('');
+</script>
+
+</body>
+</html>

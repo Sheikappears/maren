@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product — MAREN</title>
+<meta name="description" content="Product details — MAREN." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#127785;</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="announce">FREE SHIPPING ON ORDERS OVER $150 &middot; PAYPAL CHECKOUT AVAILABLE</div>
+
+<div class="wrap">
+  <header aria-label="Site header">
+    <a class="brand" href="index.html">Maren</a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-btn" id="bagToggle" aria-label="Open bag">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+  <aside class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile menu">
+    <div class="mobile-nav-head">
+      <span class="brand">Maren</span>
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Primary mobile">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="shop.html">Shop</a><span>/</span>
+    <span class="current" id="crumbName">Product</span>
+  </nav>
+
+  <main>
+    <div class="pdp" id="pdpRoot">
+      <!-- Injected by JS -->
+    </div>
+
+    <section>
+      <h3 class="related-heading">You might also like</h3>
+      <div class="product-grid" id="relatedGrid" style="padding-bottom:96px;">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="wrap">
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">Maren</span>
+        <p>Small-batch clothing, made to outlast the trend cycle. Based in Lahore, shipped worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Shop</span>
+        <a href="shop.html">New arrivals</a>
+        <a href="shop.html?category=Outerwear">Outerwear</a>
+        <a href="shop.html?category=Denim">Denim</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Support</span>
+        <a href="contact.html">Size guide</a>
+        <a href="contact.html">Shipping &amp; returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Follow</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Maren Clothing Co.</span>
+      <span>Payments secured via PayPal</span>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <p class="drawer-empty">Your bag is empty.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="summary-row"><span>Subtotal</span><span class="num" id="cartSubtotal">$0.00</span></div>
+    <div class="summary-row"><span>Shipping</span><span class="num" id="cartShipping">$0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span class="num" id="cartTotal">$0.00</span></div>
+    <div class="pay-options">
+      <button class="paypal-btn" id="paypalBtn" type="button">
+        <i class="pp-mark">Pay<b>Pal</b></i> Checkout
+      </button>
+      <button class="card-btn" id="cardBtn" type="button">Pay with Card</button>
+    </div>
+    <p class="drawer-secure">&#128274; Secure demo checkout — no charge is made</p>
+    <p class="drawer-secure"><a class="btn-line" href="cart.html">View full bag &amp; promo codes &rarr;</a></p>
+    <div class="drawer-receipt" id="drawerReceipt"></div>
+  </div>
+</aside>
+
+<script src="assets/store.js"></script>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var productId = params.get('id') || PRODUCTS[0].id;
+  var product = findProduct(productId) || PRODUCTS[0];
+  var activeImage = 0;
+  var selectedSize = null;
+  var qty = 1;
+
+  document.title = product.name + ' — MAREN';
+  document.getElementById('crumbName').textContent = product.name;
+
+  function renderPdp() {
+    var soldOut = isFullySoldOut(product);
+    var priceHtml = product.was
+      ? '<span class="was">' + money(product.was) + '</span>' + money(product.price)
+      : money(product.price);
+
+    var thumbsHtml = product.images.map(function (img, i) {
+      return '<div class="pdp-thumb' + (i === activeImage ? ' active' : '') + '" data-idx="' + i + '"><img src="' + img + '" alt="' + product.name + ' view ' + (i + 1) + '" /></div>';
+    }).join('');
+
+    var sizesHtml = product.sizes.map(function (s) {
+      var out = isSizeOutOfStock(product, s);
+      var sel = s === selectedSize ? ' selected' : '';
+      return '<button type="button" class="size-btn' + sel + '" data-size="' + s + '"' + (out ? ' disabled' : '') + '>' + s + '</button>';
+    }).join('');
+
+    document.getElementById('pdpRoot').innerHTML =
+      '<div class="pdp-gallery">' +
+        '<div class="pdp-gallery-main"><img id="pdpMainImg" src="' + product.images[activeImage] + '" alt="' + product.name + '" /></div>' +
+        '<div class="pdp-gallery-thumbs">' + thumbsHtml + '</div>' +
+      '</div>' +
+      '<div class="pdp-info">' +
+        '<p class="label">' + product.category + (product.tag ? ' &middot; ' + product.tag : '') + '</p>' +
+        '<h1>' + product.name + '</h1>' +
+        '<p class="pdp-price">' + priceHtml + '</p>' +
+        '<p class="pdp-desc">' + product.desc + '</p>' +
+        '<div class="pdp-option-group">' +
+          '<span class="label">Size' + (selectedSize ? ' — ' + selectedSize : '') + '</span>' +
+          '<div class="size-grid" id="sizeGrid">' + sizesHtml + '</div>' +
+        '</div>' +
+        (soldOut ? '' :
+          '<div class="pdp-option-group">' +
+            '<span class="label">Quantity</span>' +
+            '<div class="qty-stepper">' +
+              '<button type="button" id="qtyDec">&minus;</button>' +
+              '<span id="qtyValue">' + qty + '</span>' +
+              '<button type="button" id="qtyInc">+</button>' +
+            '</div>' +
+          '</div>'
+        ) +
+        '<div class="pdp-actions">' +
+          '<button type="button" class="btn-primary" id="pdpAddBtn" style="flex:1;"' + (soldOut ? ' disabled' : '') + '>' +
+            (soldOut ? 'Sold out' : 'Add to bag') +
+          '</button>' +
+        '</div>' +
+        '<p class="pdp-note" id="pdpSizeNote"></p>' +
+        '<div class="page-receipt" id="pdpReceipt"></div>' +
+        '<div class="pdp-accordion">' +
+          '<div class="acc-item">' +
+            '<button type="button" class="acc-trigger">Fabric &amp; care <span class="icon">+</span></button>' +
+            '<div class="acc-panel"><p>Machine wash cold, inside out, with like colors. Hang dry to preserve shape. Raw denim pieces should be worn 3-6 months before the first wash.</p></div>' +
+          '</div>' +
+          '<div class="acc-item">' +
+            '<button type="button" class="acc-trigger">Shipping &amp; returns <span class="icon">+</span></button>' +
+            '<div class="acc-panel"><p>Ships in 2-4 business days. Free returns within 60 days on unworn items with tags attached. Free shipping on orders over $150.</p></div>' +
+          '</div>' +
+          '<div class="acc-item">' +
+            '<button type="button" class="acc-trigger">Size guide <span class="icon">+</span></button>' +
+            '<div class="acc-panel"><p>Runs true to size. If between sizes, we recommend sizing up for outerwear and true-to-size for denim and shirting.</p></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    wirePdpEvents(soldOut);
+  }
+
+  function wirePdpEvents(soldOut) {
+    document.querySelectorAll('.pdp-thumb').forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        activeImage = Number.parseInt(thumb.dataset.idx, 10);
+        renderPdp();
+      });
+    });
+
+    document.querySelectorAll('.size-btn:not(:disabled)').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedSize = btn.dataset.size;
+        document.getElementById('pdpSizeNote').textContent = '';
+        renderPdp();
+      });
+    });
+
+    if (!soldOut) {
+      document.getElementById('qtyInc').addEventListener('click', function () {
+        qty += 1;
+        document.getElementById('qtyValue').textContent = qty;
+      });
+      document.getElementById('qtyDec').addEventListener('click', function () {
+        qty = Math.max(1, qty - 1);
+        document.getElementById('qtyValue').textContent = qty;
+      });
+    }
+
+    document.getElementById('pdpAddBtn').addEventListener('click', function () {
+      if (!selectedSize) {
+        document.getElementById('pdpSizeNote').textContent = 'Please select a size before adding to bag.';
+        document.getElementById('pdpSizeNote').style.color = 'var(--brick)';
+        return;
+      }
+      addToCart(product.id, selectedSize, qty);
+      window.dispatchEvent(new Event('cart:changed'));
+      var receipt = document.getElementById('pdpReceipt');
+      receipt.textContent = 'Added ' + qty + ' × ' + product.name + ' (' + selectedSize + ') to your bag.';
+      receipt.classList.remove('error');
+      receipt.classList.add('show');
+      openDrawer();
+    });
+
+    document.querySelectorAll('.acc-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        trigger.closest('.acc-item').classList.toggle('open');
+      });
+    });
+  }
+
+  renderPdp();
+
+  var relatedGrid = document.getElementById('relatedGrid');
+  var related = PRODUCTS.filter(function (p) { return p.id !== product.id && p.category === product.category; }).slice(0, 3);
+  if (related.length < 3) {
+    PRODUCTS.filter(function (p) { return p.id !== product.id && related.indexOf(p) === -1; }).forEach(function (p) {
+      if (related.length < 3) related.push(p);
+    });
+  }
+
+  relatedGrid.innerHTML = related.map(function (p) {
+    var soldOut = isFullySoldOut(p);
+    var tagHtml = '';
+    if (soldOut) {
+      tagHtml = '<span class="tag sold">Sold out</span>';
+    } else if (p.tag) {
+      tagHtml = '<span class="tag">' + p.tag + '</span>';
+    }
+    var priceHtml = p.was ? '<span class="was">' + money(p.was) + '</span>' + money(p.price) : money(p.price);
+    return (
+      '<div class="product-card">' +
+        '<a class="product-card-link" href="product.html?id=' + p.id + '">' +
+          '<div class="product-image' + (soldOut ? ' sold-out' : '') + '">' +
+            tagHtml +
+            '<img class="swatch" src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy" />' +
+          '</div>' +
+          '<p class="product-name">' + p.name + '</p>' +
+          '<p class="product-meta">' + p.meta + '</p>' +
+        '</a>' +
+        '<p class="product-price">' + priceHtml + '</p>' +
+      '</div>'
+    );
+  }).join('');
+</script>
+
+</body>
+</html>

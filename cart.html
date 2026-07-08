@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Bag — MAREN</title>
+<meta name="description" content="Review your bag and check out with PayPal or card." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#127785;</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="announce">FREE SHIPPING ON ORDERS OVER $150 &middot; PAYPAL CHECKOUT AVAILABLE</div>
+
+<div class="wrap">
+  <header aria-label="Site header">
+    <a class="brand" href="index.html">Maren</a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-btn" id="bagToggle" aria-label="Open bag">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+  <aside class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile menu">
+    <div class="mobile-nav-head">
+      <span class="brand">Maren</span>
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Primary mobile">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span class="current">Your Bag</span>
+  </nav>
+
+  <div class="page-header">
+    <h1>Your Bag</h1>
+  </div>
+
+  <main>
+    <div class="cart-page" id="cartPageRoot">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+</div>
+
+<div class="wrap">
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">Maren</span>
+        <p>Small-batch clothing, made to outlast the trend cycle. Based in Lahore, shipped worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Shop</span>
+        <a href="shop.html">New arrivals</a>
+        <a href="shop.html?category=Outerwear">Outerwear</a>
+        <a href="shop.html?category=Denim">Denim</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Support</span>
+        <a href="contact.html">Size guide</a>
+        <a href="contact.html">Shipping &amp; returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Follow</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Maren Clothing Co.</span>
+      <span>Payments secured via PayPal</span>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <p class="drawer-empty">Your bag is empty.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="summary-row"><span>Subtotal</span><span class="num" id="cartSubtotal">$0.00</span></div>
+    <div class="summary-row"><span>Shipping</span><span class="num" id="cartShipping">$0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span class="num" id="cartTotal">$0.00</span></div>
+    <div class="pay-options">
+      <button class="paypal-btn" id="paypalBtn" type="button">
+        <i class="pp-mark">Pay<b>Pal</b></i> Checkout
+      </button>
+      <button class="card-btn" id="cardBtn" type="button">Pay with Card</button>
+    </div>
+    <p class="drawer-secure">&#128274; Secure demo checkout — no charge is made</p>
+    <div class="drawer-receipt" id="drawerReceipt"></div>
+  </div>
+</aside>
+
+<script src="assets/store.js"></script>
+<script>
+  var promoRate = 0;
+  var promoLabel = '';
+
+  function renderCartPage() {
+    var cart = loadCart();
+    var root = document.getElementById('cartPageRoot');
+
+    if (cart.length === 0) {
+      root.innerHTML =
+        '<div class="cart-page-empty">' +
+          '<p>Your bag is empty.</p>' +
+          '<a class="btn-primary" href="shop.html">Continue shopping</a>' +
+        '</div>';
+      return;
+    }
+
+    var linesHtml = cart.map(function (item) {
+      var product = findProduct(item.id);
+      if (!product) return '';
+      return (
+        '<div class="cart-page-line" data-id="' + item.id + '" data-size="' + item.size + '">' +
+          '<img src="' + product.images[0] + '" alt="' + product.name + '" />' +
+          '<div>' +
+            '<p class="cart-page-name">' + product.name + '</p>' +
+            '<p class="cart-page-meta">Size ' + item.size + ' &middot; ' + product.meta + '</p>' +
+            '<button type="button" class="remove-btn" data-id="' + item.id + '" data-size="' + item.size + '">Remove</button>' +
+          '</div>' +
+          '<div class="qty-control">' +
+            '<button type="button" class="qty-dec" data-id="' + item.id + '" data-size="' + item.size + '">&minus;</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button type="button" class="qty-inc" data-id="' + item.id + '" data-size="' + item.size + '">+</button>' +
+          '</div>' +
+          '<p class="cart-page-price">' + money(product.price * item.qty) + '</p>' +
+        '</div>'
+      );
+    }).join('');
+
+    var totals = cartTotals(cart, promoRate);
+
+    root.innerHTML =
+      '<div>' +
+        '<div class="cart-table-head"><span>Item</span><span></span><span>Qty</span><span style="text-align:right;">Price</span></div>' +
+        linesHtml +
+      '</div>' +
+      '<div class="summary-card">' +
+        '<h3>Order Summary</h3>' +
+        '<div class="promo-row">' +
+          '<input type="text" id="promoInput" placeholder="Promo code" />' +
+          '<button type="button" id="promoApply">Apply</button>' +
+        '</div>' +
+        '<div class="promo-msg" id="promoMsg"></div>' +
+        '<div class="summary-row"><span>Subtotal</span><span class="num">' + money(totals.subtotal) + '</span></div>' +
+        (promoRate ? '<div class="summary-row"><span>Discount (' + promoLabel + ')</span><span class="num">&minus;' + money(totals.discount) + '</span></div>' : '') +
+        '<div class="summary-row"><span>Shipping</span><span class="num">' + (totals.shipping === 0 ? 'Free' : money(totals.shipping)) + '</span></div>' +
+        '<div class="summary-row total"><span>Total</span><span class="num">' + money(totals.total) + '</span></div>' +
+        '<div class="pay-options">' +
+          '<button class="paypal-btn" id="pagePaypalBtn" type="button"><i class="pp-mark">Pay<b>Pal</b></i> Checkout</button>' +
+          '<button class="card-btn" id="pageCardBtn" type="button">Pay with Card</button>' +
+        '</div>' +
+        '<p class="drawer-secure">&#128274; Secure demo checkout — no charge is made</p>' +
+        '<div class="page-receipt" id="pageReceipt"></div>' +
+      '</div>';
+
+    wireCartPageEvents();
+  }
+
+  function wireCartPageEvents() {
+    document.querySelectorAll('.cart-page .qty-inc').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cart = loadCart();
+        var item = cart.find(function (i) { return i.id === btn.dataset.id && i.size === btn.dataset.size; });
+        updateCartQty(btn.dataset.id, btn.dataset.size, item ? item.qty + 1 : 1);
+        window.dispatchEvent(new Event('cart:changed'));
+        renderCartPage();
+      });
+    });
+    document.querySelectorAll('.cart-page .qty-dec').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cart = loadCart();
+        var item = cart.find(function (i) { return i.id === btn.dataset.id && i.size === btn.dataset.size; });
+        updateCartQty(btn.dataset.id, btn.dataset.size, item ? item.qty - 1 : 0);
+        window.dispatchEvent(new Event('cart:changed'));
+        renderCartPage();
+      });
+    });
+    document.querySelectorAll('.cart-page .remove-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        removeFromCart(btn.dataset.id, btn.dataset.size);
+        window.dispatchEvent(new Event('cart:changed'));
+        renderCartPage();
+      });
+    });
+
+    var promoApply = document.getElementById('promoApply');
+    if (promoApply) {
+      promoApply.addEventListener('click', function () {
+        var code = document.getElementById('promoInput').value.trim().toUpperCase();
+        var msg = document.getElementById('promoMsg');
+        if (PROMO_CODES[code]) {
+          promoRate = PROMO_CODES[code];
+          promoLabel = code;
+          msg.textContent = code + ' applied — ' + Math.round(promoRate * 100) + '% off.';
+          msg.className = 'promo-msg ok';
+        } else {
+          promoRate = 0;
+          msg.textContent = 'That code isn\'t valid. Try WELCOME10.';
+          msg.className = 'promo-msg err';
+        }
+        renderCartPage();
+      });
+    }
+
+    function attemptPageCheckout(method) {
+      var receipt = document.getElementById('pageReceipt');
+      var cart = loadCart();
+      if (cart.length === 0) return;
+      var totals = cartTotals(cart, promoRate);
+      receipt.classList.remove('error');
+      receipt.textContent = 'Order confirmed — ' + money(totals.total) + ' via ' + method + ' (demo checkout, no real charge).';
+      receipt.classList.add('show');
+      saveCart([]);
+      window.dispatchEvent(new Event('cart:changed'));
+      setTimeout(renderCartPage, 1800);
+    }
+
+    var pp = document.getElementById('pagePaypalBtn');
+    var cd = document.getElementById('pageCardBtn');
+    if (pp) pp.addEventListener('click', function () { attemptPageCheckout('PayPal'); });
+    if (cd) cd.addEventListener('click', function () { attemptPageCheckout('Card'); });
+  }
+
+  renderCartPage();
+</script>
+
+</body>
+</html>

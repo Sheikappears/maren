@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — MAREN</title>
+<meta name="description" content="Get in touch with MAREN — sizing, shipping, returns, or repairs." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#127785;</text></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="announce">FREE SHIPPING ON ORDERS OVER $150 &middot; PAYPAL CHECKOUT AVAILABLE</div>
+
+<div class="wrap">
+  <header aria-label="Site header">
+    <a class="brand" href="index.html">Maren</a>
+    <nav class="links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-btn" id="bagToggle" aria-label="Open bag">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+  <aside class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile menu">
+    <div class="mobile-nav-head">
+      <span class="brand">Maren</span>
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Primary mobile">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span class="current">Contact</span>
+  </nav>
+
+  <div class="page-header">
+    <h1>Get in touch</h1>
+    <p>Sizing questions, order issues, repairs on something you already own — we read every message ourselves.</p>
+  </div>
+
+  <main>
+    <div class="contact-layout">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" name="name" required autocomplete="name" />
+        </div>
+        <div class="form-row">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" required autocomplete="email" />
+        </div>
+        <div class="form-row">
+          <label for="cf-topic">Topic</label>
+          <select id="cf-topic" name="topic">
+            <option>Order status</option>
+            <option>Sizing question</option>
+            <option>Returns &amp; exchanges</option>
+            <option>Repair request</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start;">Send message</button>
+        <div class="form-success" id="formSuccess">Thanks — we'll reply within one business day.</div>
+      </form>
+
+      <div class="contact-info">
+        <h2>Other ways to reach us</h2>
+        <div class="contact-info-block">
+          <span class="label">Email</span>
+          <p><a href="mailto:hello@marenclothing.co">hello@marenclothing.co</a></p>
+        </div>
+        <div class="contact-info-block">
+          <span class="label">Studio</span>
+          <p>Lahore, Pakistan &mdash; by appointment only</p>
+        </div>
+        <div class="contact-info-block">
+          <span class="label">Response time</span>
+          <p>Within 1 business day, Monday&ndash;Saturday</p>
+        </div>
+        <div class="contact-info-block">
+          <span class="label">Follow</span>
+          <p>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+            &nbsp;&middot;&nbsp;
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="wrap">
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">Maren</span>
+        <p>Small-batch clothing, made to outlast the trend cycle. Based in Lahore, shipped worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <span class="label">Shop</span>
+        <a href="shop.html">New arrivals</a>
+        <a href="shop.html?category=Outerwear">Outerwear</a>
+        <a href="shop.html?category=Denim">Denim</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Support</span>
+        <a href="contact.html">Size guide</a>
+        <a href="contact.html">Shipping &amp; returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="label">Follow</span>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Maren Clothing Co.</span>
+      <span>Payments secured via PayPal</span>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <p class="drawer-empty">Your bag is empty.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="summary-row"><span>Subtotal</span><span class="num" id="cartSubtotal">$0.00</span></div>
+    <div class="summary-row"><span>Shipping</span><span class="num" id="cartShipping">$0.00</span></div>
+    <div class="summary-row total"><span>Total</span><span class="num" id="cartTotal">$0.00</span></div>
+    <div class="pay-options">
+      <button class="paypal-btn" id="paypalBtn" type="button">
+        <i class="pp-mark">Pay<b>Pal</b></i> Checkout
+      </button>
+      <button class="card-btn" id="cardBtn" type="button">Pay with Card</button>
+    </div>
+    <p class="drawer-secure">&#128274; Secure demo checkout — no charge is made</p>
+    <p class="drawer-secure"><a class="btn-line" href="cart.html">View full bag &amp; promo codes &rarr;</a></p>
+    <div class="drawer-receipt" id="drawerReceipt"></div>
+  </div>
+</aside>
+
+<script src="assets/store.js"></script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').classList.add('show');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
